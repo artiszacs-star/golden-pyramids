@@ -465,6 +465,7 @@ async function play(bought){
     snd.bonus();await wait(1500);clear();
     if(added){$('say').textContent=raised?'+10 and ×10!':'+10 spins!';$('say').className='big on';ui();await wait(1400);clear()}}
   else if(raised){$('say').textContent='Now ×10!';$('say').className='big on';ui();await wait(1200);clear()}
+  if(!f&&won>=S.bet*5&&window.TL)TL.score('pyramids',won/S.bet);
   busy=false;ui();
   if(S.free)return bonus();
   if(auto>0&&--auto>0&&S.coins>=S.bet){ui();await wait(250);if(auto>0&&!busy)return play()}
@@ -479,6 +480,7 @@ async function bonus(){
   busy=true;snd.end();if(f.won)coins(50);
   const goOn=auto>0;
   await overlay('+'+fmt(f.won),f.won?`Credits won in ${f.total} free spins.`:'Bonus finished.','Continue');
+  if(f.won>=S.bet*5&&window.TL)TL.score('pyramids',f.won/S.bet);
   S.free=null;busy=false;clear();shown=S.coins;save();ui();
   if(goOn&&--auto>0&&S.coins>=S.bet)return play();
   auto=0;ui()}
@@ -523,5 +525,5 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;b.hidden=fal
 addEventListener('appinstalled',()=>b.hidden=true);
 b.onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;b.hidden=true}}
 </script>
-</body>
+<script>if(location.hostname==='turretlounge.com'){const s=document.createElement('script');s.src='/scores.js';document.body.append(s)}</script></body>
 </html>
